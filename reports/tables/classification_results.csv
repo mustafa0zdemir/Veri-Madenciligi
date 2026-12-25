@@ -1,0 +1,7 @@
+model,cv_f1,cv_roc_auc,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc
+Gradyan Artırma,0.9107,0.9878,0.9451,0.8982,0.9112,0.9046,0.9892
+Rastgele Orman,0.9033,0.9872,0.9415,0.8986,0.8967,0.8976,0.9884
+Karar Ağacı (Entropi),0.8683,0.9655,0.922,0.8478,0.8864,0.8667,0.9704
+K-En Yakın Komşu (KNN),0.8516,0.9676,0.9102,0.843,0.843,0.843,0.9694
+Karar Ağacı (Gini),0.8663,0.9666,0.9185,0.8168,0.9215,0.866,0.9649
+Lojistik Regresyon,0.7677,0.9287,0.8701,0.7672,0.7831,0.7751,0.9376

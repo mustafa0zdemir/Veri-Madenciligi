@@ -1,7 +1,6 @@
 """Apriori algoritması ile birliktelik kuralları madenciliği (Bölüm 12)."""
 
 from collections import defaultdict
-from itertools import combinations
 from typing import Any
 
 import matplotlib.pyplot as plt
@@ -196,7 +195,7 @@ def _plot_association_rules(rules_df: pd.DataFrame) -> None:
     axes[0].set_title("Apriori Kuralları: Support vs Confidence (Boyut = Lift)")
     axes[0].set_xlabel("Destek / Support (%)")
     axes[0].set_ylabel("Güven / Confidence (%)")
-    axes[0].legend(loc="lower right", fontsize=9)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=9)
 
     top_rules = rules_df.head(10).copy()
     top_rules["etiket"] = top_rules["kosul"] + " → " + top_rules["sonuc"]

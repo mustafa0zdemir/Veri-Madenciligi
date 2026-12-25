@@ -1,0 +1,22 @@
+|--- Sıcaklık (°C) <= 10.85
+|   |--- Mevsim: Sonbahar <= 0.50
+|   |   |--- Mevsim: İlkbahar <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- Mevsim: İlkbahar >  0.50
+|   |   |   |--- class: 0
+|   |--- Mevsim: Sonbahar >  0.50
+|   |   |--- Saat (Sin) <= -0.92
+|   |   |   |--- class: 1
+|   |   |--- Saat (Sin) >  -0.92
+|   |   |   |--- class: 0
+|--- Sıcaklık (°C) >  10.85
+|   |--- Saat <= 11.50
+|   |   |--- Saat <= 6.50
+|   |   |   |--- class: 0
+|   |   |--- Saat >  6.50
+|   |   |   |--- class: 0
+|   |--- Saat >  11.50
+|   |   |--- Nem (%) <= 84.50
+|   |   |   |--- class: 1
+|   |   |--- Nem (%) >  84.50
+|   |   |   |--- class: 0

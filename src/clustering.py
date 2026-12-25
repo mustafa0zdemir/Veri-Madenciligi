@@ -96,12 +96,12 @@ def _assign_cluster_names(profiles_df: pd.DataFrame) -> dict[int, str]:
 
     # 1. En yüksek yağış ortalamasına sahip küme
     rain_id = int(profiles_df.loc[profiles_df["kume_id"].isin(remaining)].sort_values("rainfall", ascending=False).iloc[0]["kume_id"])
-    names[rain_id] = "Yağışlı ve Nemli Saatler"
+    names[rain_id] = "Aşırı Yağışlı Saatler"
     remaining.remove(rain_id)
 
     # 2. En yüksek kiralama talebine sahip küme
     peak_id = int(profiles_df.loc[profiles_df["kume_id"].isin(remaining)].sort_values("rented_bike_count", ascending=False).iloc[0]["kume_id"])
-    names[peak_id] = "Sıcak / Yoğun Kullanım"
+    names[peak_id] = "Sıcak, Güneşli ve Yoğun"
     remaining.remove(peak_id)
 
     # 3. En düşük sıcaklık ortalamasına sahip küme
@@ -112,7 +112,7 @@ def _assign_cluster_names(profiles_df: pd.DataFrame) -> dict[int, str]:
     # 4. Kalan küme(ler)
     for idx, cid in enumerate(sorted(remaining)):
         if len(remaining) == 1:
-            names[cid] = "Güneşli / Ilıman Orta Talep"
+            names[cid] = "Ilıman / Nemli Orta Talep"
         else:
             names[cid] = f"Ilıman Profil {idx + 1}"
 

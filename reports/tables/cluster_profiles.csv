@@ -1,0 +1,5 @@
+kume_id,profil_adi,saat_sayisi,pay_yuzde,rented_bike_count,temperature,humidity,wind_speed,solar_radiation,rainfall
+0,"Sıcak, Güneşli ve Yoğun",2470,29.18,1402.01,23.29,46.67,2.17,1.47,0.0
+1,Soğuk ve Düşük Talep,2291,27.06,318.91,-0.95,42.43,2.14,0.35,0.0
+2,Ilıman / Nemli Orta Talep,3640,43.0,542.32,14.19,75.16,1.17,0.1,0.16
+3,Aşırı Yağışlı Saatler,64,0.76,73.28,17.67,96.09,1.5,0.07,10.6

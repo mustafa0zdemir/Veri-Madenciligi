@@ -1,0 +1,95 @@
+{
+  "runtime_seconds": 25.03,
+  "eda": {
+    "row_count": 8760,
+    "column_count": 14,
+    "date_start": "2017-12-01",
+    "date_end": "2018-11-30",
+    "missing_values_total": 0,
+    "duplicate_rows": 0,
+    "non_functioning_rows": 295,
+    "non_functioning_rental_sum": 0,
+    "active_rows": 8465,
+    "high_demand_threshold": 1000,
+    "high_demand_count": 2420,
+    "high_demand_ratio": 0.2859,
+    "temp_dew_point_correlation": 0.9145,
+    "iqr_outlier_counts": {
+      "rented_bike_count": 158,
+      "hour": 0,
+      "temperature": 0,
+      "humidity": 0,
+      "wind_speed": 161,
+      "visibility": 0,
+      "dew_point_temp": 0,
+      "solar_radiation": 641,
+      "rainfall": 528,
+      "snowfall": 443
+    },
+    "dry_mean_demand": 765.63,
+    "rain_mean_demand": 167.26,
+    "rain_drop_pct": 78.15,
+    "mean_demand_active": 729.16,
+    "median_demand_active": 542.0,
+    "max_demand": 3556
+  },
+  "regression": {
+    "best_model": "Gradyan Artırma",
+    "best_test_r2": 0.9267,
+    "best_test_rmse": 169.61,
+    "best_test_mae": 94.84,
+    "scratch_gd_comparison": {
+      "scratch_gd_r2": 0.6063,
+      "scratch_gd_rmse": 393.15,
+      "sklearn_ols_r2": 0.6064,
+      "sklearn_ols_rmse": 393.1,
+      "r2_abs_diff": 9.7e-05,
+      "initial_train_rmse": 975.94,
+      "final_train_rmse": 409.48,
+      "iterations": 1500,
+      "learning_rate": 0.05
+    }
+  },
+  "classification": {
+    "best_model": "Gradyan Artırma",
+    "best_test_f1": 0.9046,
+    "best_test_roc_auc": 0.9892,
+    "best_test_accuracy": 0.9451
+  },
+  "clustering": {
+    "chosen_k": 4,
+    "silhouette": 0.2783,
+    "ari_scratch": 0.9861,
+    "ari_hierarchical": 0.5232,
+    "cluster_names": {
+      "3": "Aşırı Yağışlı Saatler",
+      "0": "Sıcak, Güneşli ve Yoğun",
+      "1": "Soğuk ve Düşük Talep",
+      "2": "Ilıman / Nemli Orta Talep"
+    },
+    "comparison": {
+      "chosen_k": 4,
+      "sklearn_inertia": 25617.69,
+      "sklearn_silhouette": 0.2783,
+      "scratch_kmeans_inertia": 25617.54,
+      "scratch_kmeans_iterations": 20,
+      "inertia_diff_pct": 0.0006,
+      "ari_kmeans_vs_scratch": 0.9861,
+      "ari_kmeans_vs_hierarchical_ward": 0.5232,
+      "cluster_names": {
+        "3": "Aşırı Yağışlı Saatler",
+        "0": "Sıcak, Güneşli ve Yoğun",
+        "1": "Soğuk ve Düşük Talep",
+        "2": "Ilıman / Nemli Orta Talep"
+      }
+    }
+  },
+  "association": {
+    "transaction_count": 8465,
+    "frequent_itemset_count": 708,
+    "rule_count": 87,
+    "high_demand_rules": 21,
+    "low_demand_rules": 66,
+    "max_lift": 3.3262
+  }
+}

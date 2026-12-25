@@ -1,0 +1,7 @@
+model,cv_r2,cv_rmse,test_r2,test_rmse,test_mae,negatif_tahmin_orani
+Gradyan Artırma,0.9418,155.54,0.9267,169.61,94.84,1.48
+Rastgele Orman,0.9285,172.45,0.9184,178.97,98.54,0.0
+Karar Ağacı,0.875,227.89,0.8657,229.6,130.92,0.0
+Lasso Regresyon (L1),0.5948,410.89,0.6069,392.84,302.67,9.04
+Ridge Regresyon (L2),0.5946,410.96,0.6065,393.04,302.77,8.98
+Doğrusal Regresyon (OLS),0.5945,411.0,0.6064,393.1,302.86,9.04

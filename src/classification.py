@@ -26,6 +26,7 @@ from src.config import CV_FOLDS, DISPLAY_LABELS, MODELS_DIR, PALETTE, RANDOM_STA
 from src.preprocessing import (
     build_preprocessor,
     engineer_features,
+    get_feature_columns,
     get_transformed_feature_names,
     load_raw_data,
     split_supervised_data,
@@ -91,10 +92,10 @@ def _plot_roc_and_metrics(
     axes[1].barh(y_pos + h / 2, ordered["test_roc_auc"], h, color=PALETTE["accent"], label="Test ROC-AUC")
     axes[1].set_yticks(y_pos)
     axes[1].set_yticklabels(ordered["model"])
-    axes[1].set_xlim(0.5, 1.05)
+    axes[1].set_xlim(0.5, 1.08)
     axes[1].set_xlabel("Skor")
     axes[1].set_title("F1 ve ROC-AUC Skor Karşılaştırması")
-    axes[1].legend(loc="lower right", fontsize=9)
+    axes[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize=9)
     for i, (f1_v, auc_v) in enumerate(zip(ordered["test_f1"], ordered["test_roc_auc"])):
         axes[1].text(f1_v + 0.008, i - h / 2, f"{f1_v:.3f}", va="center", fontsize=8.2)
         axes[1].text(auc_v + 0.008, i + h / 2, f"{auc_v:.3f}", va="center", fontsize=8.2)
@@ -111,7 +112,7 @@ def _plot_confusion_and_importance(
 
     cm = confusion_matrix(y_test, y_pred)
     labels = ["Normal\n(<1000)", "Yoğun\n(≥1000)"]
-    im = axes[0].imshow(cm, cmap="Teal" if False else "Blues")
+    im = axes[0].imshow(cm, cmap="Blues")
     axes[0].set_xticks([0, 1])
     axes[0].set_yticks([0, 1])
     axes[0].set_xticklabels(labels)
@@ -133,6 +134,7 @@ def _plot_confusion_and_importance(
                 fontsize=12,
                 fontweight="bold",
             )
+    axes[0].grid(False)
     fig.colorbar(im, ax=axes[0], fraction=0.046, pad=0.04)
 
     model = best_pipeline.named_steps["model"]
@@ -270,16 +272,13 @@ def run_classification() -> dict[str, Any]:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(best_pipeline, MODELS_DIR / "best_classifier.joblib", compress=3)
 
-    # Okunabilir IF-THEN karar ağacı kuralları (derinlik=3)
-    rule_pipe = Pipeline(
-        steps=[
-            ("preprocessor", build_preprocessor()),
-            ("model", DecisionTreeClassifier(criterion="gini", max_depth=3, min_samples_leaf=20, random_state=RANDOM_STATE)),
-        ]
-    )
-    rule_pipe.fit(X_train, y_train)
-    rule_features = [_pretty_feature_name(f) for f in get_transformed_feature_names(rule_pipe.named_steps["preprocessor"])]
-    tree_rules_text = export_text(rule_pipe.named_steps["model"], feature_names=rule_features, decimals=2)
+    # Okunabilir IF-THEN karar ağacı kuralları (derinlik=3, gerçek fiziksel birimlerle)
+    num_cols, cat_cols = get_feature_columns()
+    X_rule = pd.get_dummies(X_train[num_cols + cat_cols], columns=cat_cols, dtype=float)
+    rule_tree = DecisionTreeClassifier(criterion="gini", max_depth=3, min_samples_leaf=20, random_state=RANDOM_STATE)
+    rule_tree.fit(X_rule, y_train)
+    rule_features = [_pretty_feature_name(f) for f in X_rule.columns]
+    tree_rules_text = export_text(rule_tree, feature_names=rule_features, decimals=2)
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     (TABLES_DIR / "decision_tree_rules.txt").write_text(tree_rules_text, encoding="utf-8")
 

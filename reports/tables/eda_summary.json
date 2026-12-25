@@ -1,0 +1,33 @@
+{
+  "row_count": 8760,
+  "column_count": 14,
+  "date_start": "2017-12-01",
+  "date_end": "2018-11-30",
+  "missing_values_total": 0,
+  "duplicate_rows": 0,
+  "non_functioning_rows": 295,
+  "non_functioning_rental_sum": 0,
+  "active_rows": 8465,
+  "high_demand_threshold": 1000,
+  "high_demand_count": 2420,
+  "high_demand_ratio": 0.2859,
+  "temp_dew_point_correlation": 0.9145,
+  "iqr_outlier_counts": {
+    "rented_bike_count": 158,
+    "hour": 0,
+    "temperature": 0,
+    "humidity": 0,
+    "wind_speed": 161,
+    "visibility": 0,
+    "dew_point_temp": 0,
+    "solar_radiation": 641,
+    "rainfall": 528,
+    "snowfall": 443
+  },
+  "dry_mean_demand": 765.63,
+  "rain_mean_demand": 167.26,
+  "rain_drop_pct": 78.15,
+  "mean_demand_active": 729.16,
+  "median_demand_active": 542.0,
+  "max_demand": 3556
+}

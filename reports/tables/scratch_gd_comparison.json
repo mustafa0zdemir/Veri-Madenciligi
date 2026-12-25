@@ -1,0 +1,11 @@
+{
+  "scratch_gd_r2": 0.6063,
+  "scratch_gd_rmse": 393.15,
+  "sklearn_ols_r2": 0.6064,
+  "sklearn_ols_rmse": 393.1,
+  "r2_abs_diff": 9.7e-05,
+  "initial_train_rmse": 975.94,
+  "final_train_rmse": 409.48,
+  "iterations": 1500,
+  "learning_rate": 0.05
+}

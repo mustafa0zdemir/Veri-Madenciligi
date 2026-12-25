@@ -1,0 +1,16 @@
+{
+  "chosen_k": 4,
+  "sklearn_inertia": 25617.69,
+  "sklearn_silhouette": 0.2783,
+  "scratch_kmeans_inertia": 25617.54,
+  "scratch_kmeans_iterations": 20,
+  "inertia_diff_pct": 0.0006,
+  "ari_kmeans_vs_scratch": 0.9861,
+  "ari_kmeans_vs_hierarchical_ward": 0.5232,
+  "cluster_names": {
+    "3": "Aşırı Yağışlı Saatler",
+    "0": "Sıcak, Güneşli ve Yoğun",
+    "1": "Soğuk ve Düşük Talep",
+    "2": "Ilıman / Nemli Orta Talep"
+  }
+}
